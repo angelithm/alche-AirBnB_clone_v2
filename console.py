@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Command interpreter used to manage the AirBnB objects."""
 import cmd
+import re
 import shlex
 
 from models import storage
@@ -25,12 +26,29 @@ class HBNBCommand(cmd.Cmd):
         """Do nothing when the user presses ENTER on an empty line."""
 
     def do_create(self, line):
-        """Create an object and print its id: create <class>"""
-        args = self._split(line)
+        """Create an object: create <class> [<key>=<value> ...]"""
+        args = line.split()
         if self._has_valid_class(args):
             obj = CLASSES[args[0]]()
+            for param in args[1:]:
+                key, _, text = param.partition("=")
+                value = self._parse_value(text)
+                reserved = key in ("id", "created_at", "updated_at")
+                if (key.isidentifier() and not key.startswith("__")
+                        and not reserved and value is not None):
+                    setattr(obj, key, value)
             obj.save()
             print(obj.id)
+
+    def _parse_value(self, text):
+        """Return the string, float or integer in text, or else None."""
+        if re.fullmatch(r'"(?:[^"\\]|\\.)*"', text):
+            return text[1:-1].replace('\\"', '"').replace("_", " ")
+        if re.fullmatch(r"-?\d+\.\d+", text):
+            return float(text)
+        if re.fullmatch(r"-?\d+", text):
+            return int(text)
+        return None
 
     def do_show(self, line):
         """Print one object: show <class> <id>"""
