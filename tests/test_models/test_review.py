@@ -18,5 +18,12 @@ class TestReview(StorageTestCase):
             self.assertEqual(getattr(review, name), "")
 
 
+class TestReviewTable(unittest.TestCase):
+    """Check how Review is linked to its table."""
+
+    def test_table_name(self):
+        """The class uses the reviews table."""
+        self.assertEqual(Review.__tablename__, "reviews")
+
 if __name__ == "__main__":
     unittest.main()

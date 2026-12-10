@@ -5,7 +5,12 @@ import re
 import shlex
 
 from models import storage
-from models.engine.file_storage import CLASSES
+from models.base_model import USE_DB
+from models.engine import file_storage
+
+# BaseModel has no database table, so it is only offered with file storage.
+CLASSES = {name: cls for name, cls in file_storage.CLASSES.items()
+           if not (USE_DB and name == "BaseModel")}
 
 
 class HBNBCommand(cmd.Cmd):
@@ -58,9 +63,9 @@ class HBNBCommand(cmd.Cmd):
 
     def do_destroy(self, line):
         """Delete one object: destroy <class> <id>"""
-        args = self._split(line)
-        if self._find(args) is not None:
-            del storage.all()["{}.{}".format(args[0], args[1])]
+        obj = self._find(self._split(line))
+        if obj is not None:
+            storage.delete(obj)
             storage.save()
 
     def do_all(self, line):
@@ -68,8 +73,9 @@ class HBNBCommand(cmd.Cmd):
         args = self._split(line)
         if args and not self._has_valid_class(args):
             return
-        print([str(obj) for obj in storage.all().values()
-               if not args or type(obj).__name__ == args[0]])
+        cls = CLASSES[args[0]] if args else None
+        objects = storage.all(cls).values()
+        print("[{}]".format(", ".join(str(obj) for obj in objects)))
 
     def do_update(self, line):
         """Set an attribute: update <class> <id> <name> "<value>" """

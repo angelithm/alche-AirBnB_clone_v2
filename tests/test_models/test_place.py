@@ -2,8 +2,11 @@
 """Tests for the Place class."""
 import unittest
 
+from models import storage
+from models.amenity import Amenity
 from models.base_model import BaseModel
 from models.place import Place
+from models.review import Review
 from tests import StorageTestCase
 
 
@@ -23,6 +26,25 @@ class TestPlace(StorageTestCase):
         self.assertIs(type(place.longitude), float)
         self.assertEqual(place.amenity_ids, [])
 
+    def test_reviews_and_amenities(self):
+        """A Place finds its reviews and its linked amenities."""
+        place = Place()
+        review = Review(place_id=place.id)
+        amenity = Amenity(name="Wifi")
+        storage.new(review)
+        storage.new(amenity)
+        place.amenities = amenity
+        place.amenities = "not an amenity"
+        self.assertEqual(place.reviews, [review])
+        self.assertEqual(place.amenities, [amenity])
+
+
+class TestPlaceTable(unittest.TestCase):
+    """Check how Place is linked to its table."""
+
+    def test_table_name(self):
+        """The class uses the places table."""
+        self.assertEqual(Place.__tablename__, "places")
 
 if __name__ == "__main__":
     unittest.main()

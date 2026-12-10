@@ -18,5 +18,12 @@ class TestCity(StorageTestCase):
         self.assertEqual(city.name, "")
 
 
+class TestCityTable(unittest.TestCase):
+    """Check how City is linked to its table."""
+
+    def test_table_name(self):
+        """The class uses the cities table."""
+        self.assertEqual(City.__tablename__, "cities")
+
 if __name__ == "__main__":
     unittest.main()

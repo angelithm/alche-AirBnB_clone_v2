@@ -18,5 +18,12 @@ class TestUser(StorageTestCase):
             self.assertEqual(getattr(user, name), "")
 
 
+class TestUserTable(unittest.TestCase):
+    """Check how User is linked to its table."""
+
+    def test_table_name(self):
+        """The class uses the users table."""
+        self.assertEqual(User.__tablename__, "users")
+
 if __name__ == "__main__":
     unittest.main()

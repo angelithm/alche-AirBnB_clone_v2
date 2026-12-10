@@ -5,8 +5,10 @@ import tempfile
 import unittest
 
 from models import storage
+from models.base_model import USE_DB
 
 
+@unittest.skipIf(USE_DB, "needs file storage")
 class StorageTestCase(unittest.TestCase):
     """Give each test an empty storage that uses a temporary file."""
 

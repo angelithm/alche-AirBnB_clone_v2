@@ -47,5 +47,68 @@ class TestCreateWithParameters(StorageTestCase):
         self.assertEqual(state.name, "Ok")
 
 
+class TestCommands(StorageTestCase):
+    """Check the messages and actions of the other commands."""
+
+    def run_command(self, line):
+        """Run one command and return what it printed."""
+        output = io.StringIO()
+        with redirect_stdout(output):
+            HBNBCommand().onecmd(line)
+        return output.getvalue().strip()
+
+    def test_missing_class(self):
+        """A command without a class name reports it."""
+        self.assertEqual(self.run_command("create"),
+                         "** class name missing **")
+
+    def test_unknown_class(self):
+        """A class that does not exist is reported."""
+        self.assertEqual(self.run_command("create MyModel"),
+                         "** class doesn't exist **")
+
+    def test_missing_id(self):
+        """The show command needs an id."""
+        self.assertEqual(self.run_command("show State"),
+                         "** instance id missing **")
+
+    def test_unknown_id(self):
+        """An id that is not stored is reported."""
+        self.assertEqual(self.run_command("show State 123"),
+                         "** no instance found **")
+
+    def test_destroy(self):
+        """The destroy command removes the object."""
+        new_id = self.run_command("create State")
+        self.run_command("destroy State " + new_id)
+        self.assertNotIn("State." + new_id, storage.all())
+
+    def test_all_with_class(self):
+        """The all command lists only the class that was asked for."""
+        self.run_command("create State")
+        self.run_command("create User")
+        output = self.run_command("all State")
+        self.assertIn("[State]", output)
+        self.assertNotIn("[User]", output)
+
+    def test_update_number(self):
+        """Updating a number keeps it a number."""
+        new_id = self.run_command("create Place")
+        self.run_command("update Place {} number_rooms 3".format(new_id))
+        self.assertEqual(storage.all()["Place." + new_id].number_rooms, 3)
+
+    def test_update_missing_value(self):
+        """The update command needs a value."""
+        new_id = self.run_command("create State")
+        output = self.run_command("update State {} name".format(new_id))
+        self.assertEqual(output, "** value missing **")
+
+    def test_documentation(self):
+        """The console class and its commands are documented."""
+        self.assertTrue(HBNBCommand.__doc__)
+        for name in dir(HBNBCommand):
+            if name.startswith("do_"):
+                self.assertTrue(getattr(HBNBCommand, name).__doc__)
+
 if __name__ == "__main__":
     unittest.main()

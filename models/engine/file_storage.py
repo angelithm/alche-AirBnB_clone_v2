@@ -27,14 +27,23 @@ class FileStorage:
     __file_path = "file.json"
     __objects = {}
 
-    def all(self):
-        """Return the dictionary of all stored objects."""
-        return self.__objects
+    def all(self, cls=None):
+        """Return all stored objects, or only those of class cls."""
+        if cls is None:
+            return self.__objects
+        return {key: obj for key, obj in self.__objects.items()
+                if type(obj) is cls}
 
     def new(self, obj):
         """Add an object to the dictionary under <class name>.<id>."""
         key = "{}.{}".format(type(obj).__name__, obj.id)
         self.__objects[key] = obj
+
+    def delete(self, obj=None):
+        """Remove obj from the stored objects, if it is there."""
+        if obj is not None:
+            key = "{}.{}".format(type(obj).__name__, obj.id)
+            self.__objects.pop(key, None)
 
     def save(self):
         """Write all stored objects to the JSON file."""

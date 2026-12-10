@@ -50,3 +50,20 @@ Replace `<id>` with the id printed by `create`.
 
 ## Authors
 See the `AUTHORS` file.
+
+## MySQL storage
+Set up the databases once:
+
+    $ cat setup_mysql_dev.sql | sudo mysql
+    $ cat setup_mysql_test.sql | sudo mysql
+
+The storage is chosen with environment variables. Without them, objects are
+saved in `file.json`. To use the database:
+
+    $ export HBNB_TYPE_STORAGE=db HBNB_MYSQL_HOST=localhost
+    $ export HBNB_MYSQL_USER=hbnb_dev HBNB_MYSQL_PWD=hbnb_dev_pwd
+    $ export HBNB_MYSQL_DB=hbnb_dev_db
+    $ python3 console.py
+
+Setting `HBNB_ENV=test` deletes all tables at start. Use it only with the
+test database.

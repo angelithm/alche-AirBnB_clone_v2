@@ -17,5 +17,12 @@ class TestAmenity(StorageTestCase):
         self.assertEqual(amenity.name, "")
 
 
+class TestAmenityTable(unittest.TestCase):
+    """Check how Amenity is linked to its table."""
+
+    def test_table_name(self):
+        """The class uses the amenities table."""
+        self.assertEqual(Amenity.__tablename__, "amenities")
+
 if __name__ == "__main__":
     unittest.main()
