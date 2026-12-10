@@ -79,7 +79,6 @@ class TestDBStorage(unittest.TestCase):
         self.assertEqual(count("reviews"), reviews + 1)
         self.assertEqual(count("place_amenity"), links + 1)
 
-
     def test_new_without_save(self):
         """An object is not in the table before save is called."""
         before = count("states")
@@ -96,6 +95,7 @@ class TestDBStorage(unittest.TestCase):
         storage.delete(amenity)
         storage.save()
         self.assertEqual(count("amenities"), before - 1)
+
 
 if __name__ == "__main__":
     unittest.main()

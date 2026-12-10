@@ -62,7 +62,6 @@ class TestBaseModel(StorageTestCase):
         copy = BaseModel(**obj.to_dict())
         self.assertEqual(copy.created_at, obj.created_at)
 
-
     def test_delete(self):
         """The delete method removes the object from the storage."""
         obj = BaseModel()
@@ -89,6 +88,7 @@ class TestBaseModelAnyStorage(unittest.TestCase):
         self.assertTrue(BaseModel.__doc__)
         for name in ("__init__", "__str__", "save", "delete", "to_dict"):
             self.assertTrue(getattr(BaseModel, name).__doc__)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -68,7 +68,6 @@ class TestFileStorage(StorageTestCase):
         storage.reload()
         self.assertEqual(storage.all(), {})
 
-
     def test_state_cities(self):
         """A state lists only the cities that belong to it."""
         state = State()
@@ -81,6 +80,7 @@ class TestFileStorage(StorageTestCase):
         """Deleting an object that was never stored raises no error."""
         storage.delete(BaseModel())
         self.assertEqual(storage.all(), {})
+
 
 if __name__ == "__main__":
     unittest.main()

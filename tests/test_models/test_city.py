@@ -25,5 +25,6 @@ class TestCityTable(unittest.TestCase):
         """The class uses the cities table."""
         self.assertEqual(City.__tablename__, "cities")
 
+
 if __name__ == "__main__":
     unittest.main()

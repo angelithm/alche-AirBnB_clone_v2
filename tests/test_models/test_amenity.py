@@ -24,5 +24,6 @@ class TestAmenityTable(unittest.TestCase):
         """The class uses the amenities table."""
         self.assertEqual(Amenity.__tablename__, "amenities")
 
+
 if __name__ == "__main__":
     unittest.main()

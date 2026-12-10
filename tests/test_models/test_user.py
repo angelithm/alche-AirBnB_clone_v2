@@ -25,5 +25,6 @@ class TestUserTable(unittest.TestCase):
         """The class uses the users table."""
         self.assertEqual(User.__tablename__, "users")
 
+
 if __name__ == "__main__":
     unittest.main()

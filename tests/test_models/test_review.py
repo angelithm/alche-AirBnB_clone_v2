@@ -25,5 +25,6 @@ class TestReviewTable(unittest.TestCase):
         """The class uses the reviews table."""
         self.assertEqual(Review.__tablename__, "reviews")
 
+
 if __name__ == "__main__":
     unittest.main()

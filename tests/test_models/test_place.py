@@ -46,5 +46,6 @@ class TestPlaceTable(unittest.TestCase):
         """The class uses the places table."""
         self.assertEqual(Place.__tablename__, "places")
 
+
 if __name__ == "__main__":
     unittest.main()

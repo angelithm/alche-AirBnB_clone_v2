@@ -110,5 +110,6 @@ class TestCommands(StorageTestCase):
             if name.startswith("do_"):
                 self.assertTrue(getattr(HBNBCommand, name).__doc__)
 
+
 if __name__ == "__main__":
     unittest.main()
